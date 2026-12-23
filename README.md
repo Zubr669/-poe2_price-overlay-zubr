@@ -35,7 +35,7 @@ Path of Exile 2 is played on Windows. This project is plain Python and tkinter, 
 
 1. Install Python 3 from [python.org](https://www.python.org/downloads/). Enable **tcl/tk and IDLE** and **Add python.exe to PATH**.
 2. Copy this folder onto the Windows PC.
-3. Double-click `start.bat`. It starts the overlay with `pyw` or `pythonw` and exits, so only the overlay window stays open. No console window stays in the background.
+3. Double-click `Poe2PriceOverlay.exe`. It is a windowed program, so it starts the overlay with `pyw` or `pythonw` and shows no console window. `start.bat` does the same thing if you prefer the batch file.
 
 To start it from a Command Prompt without leaving that prompt attached to the overlay:
 
@@ -52,8 +52,10 @@ Currency pictures need Pillow (`py -3 -m pip install pillow`). If Pillow is miss
 
 ```bash
 sudo apt-get install python3-tk python3-pil xclip
-./start.sh
+./install-linux.sh
 ```
+
+The installer copies the overlay to `~/.local/share/poe2-price-overlay`, writes the launcher `~/.local/bin/poe2-overlay`, and adds a desktop entry. Pass `--prefix DIR` to install somewhere else. After install, start the overlay with `poe2-overlay` if `~/.local/bin` is on `PATH`, or run `./start.sh` from this folder.
 
 `xclip` is required so the overlay can read the clipboard.
 
@@ -99,5 +101,5 @@ Responses are cached on disk for 30 minutes under `~/.poe2-overlay/cache` (`%USE
 - Unique prices are the overview estimate for that name and base. Roll-specific values are not calculated.
 - Precursor tablets are matched by Normal, Magic, or Rare when the copy includes that rarity.
 - Item text must be the English client copy that starts with `Item Class:`.
-- This overlay was built and checked on Linux. Path of Exile 2 was not run on that machine. On Windows, use `start.bat` as described above.
+- This overlay was built and checked on Linux. Path of Exile 2 was not run on that machine. On Windows, use `Poe2PriceOverlay.exe` or `start.bat` as described above.
 - poe.ninja's economy API is public but unversioned. A future poe.ninja change can break lookups until this overlay is updated.
