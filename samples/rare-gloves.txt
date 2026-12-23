@@ -1,0 +1,18 @@
+Item Class: Gloves
+Rarity: Rare
+Dragon Vise
+Moulded Mitts
+--------
+Quality: +6% (augmented)
+Armour: 72 (augmented)
+--------
+Requirements:
+Level: 33
+Str: 53
+--------
+Item Level: 44
+--------
++39 to maximum Life
++39 to maximum Mana
+20% increased Rarity of Items found
++16 to Dexterity

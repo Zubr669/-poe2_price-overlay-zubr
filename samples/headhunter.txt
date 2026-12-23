@@ -1,0 +1,22 @@
+Item Class: Belts
+Rarity: Unique
+Headhunter
+Heavy Belt
+--------
+Requirements:
+Level: 50
+--------
+Item Level: 80
+--------
+Has 1 Charm Slot
+25% increased Stun Threshold
+--------
++52 to maximum Life
++16 to Strength
++14 to Dexterity
+When you kill a Rare monster, you gain its Modifiers for 60 seconds
+--------
+"A man's soul rules from a cavern of bone, learns and
+judges through flesh-born windows. The heart is meat.
+The head is where the Man is."
+- Lavianga, Advisor to Kaom
