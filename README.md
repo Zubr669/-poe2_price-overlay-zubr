@@ -31,31 +31,20 @@ A tray icon appears while the overlay is running. On Windows it is a high-contra
 
 ## Run on Windows
 
-Path of Exile 2 is played on Windows. This project is plain Python and tkinter, which the Windows Python installer includes.
+Download `Poe2PriceOverlay-0.1.2-Setup.exe` from the GitHub release and run it. The setup installs the overlay and a private Python runtime, then adds a Start menu shortcut and a desktop shortcut. The shortcut starts the overlay with `pythonw`, so no console window stays open. Uninstall from Windows Settings, or from the Uninstall shortcut in the Start menu.
 
-1. Install Python 3 from [python.org](https://www.python.org/downloads/). Enable **tcl/tk and IDLE** and **Add python.exe to PATH**.
-2. Copy this folder onto the Windows PC.
-3. Double-click `Poe2PriceOverlay.exe`. It is a windowed program, so it starts the overlay with `pyw` or `pythonw` and shows no console window. `start.bat` does the same thing if you prefer the batch file.
+A source checkout can still be started with `start.bat` after Python 3 is installed from [python.org](https://www.python.org/downloads/). Enable **tcl/tk and IDLE** and **Add python.exe to PATH**. Price lookup commands such as `py -3 overlay.py --lookup "Divine Orb"` use the normal console, because they print text.
 
-To start it from a Command Prompt without leaving that prompt attached to the overlay:
-
-```bat
-cd poe2-overlay
-start "" pyw -3 overlay.pyw
-```
-
-Price lookup commands such as `py -3 overlay.py --lookup "Divine Orb"` still use the normal console, because they print text.
-
-Currency pictures need Pillow (`py -3 -m pip install pillow`). If Pillow is missing, the overlay still shows the text prices. The Windows tray icon is the bundled `assets/tray-icon.ico` file and does not need an extra package.
+Currency pictures need Pillow. If Pillow is missing, the overlay still shows the text prices. The Windows tray icon is the bundled `assets/tray-icon.ico` file and does not need an extra package.
 
 ## Run on Linux
 
 ```bash
 sudo apt-get install python3-tk python3-pil xclip
-./install-linux.sh
+sudo apt install ./poe2-price-overlay_0.1.2_amd64.deb
 ```
 
-The installer copies the overlay to `~/.local/share/poe2-price-overlay`, writes the launcher `~/.local/bin/poe2-overlay`, and adds a desktop entry. Pass `--prefix DIR` to install somewhere else. After install, start the overlay with `poe2-overlay` if `~/.local/bin` is on `PATH`, or run `./start.sh` from this folder.
+The package installs the overlay under `/usr/lib/poe2-price-overlay`, the launcher `/usr/bin/poe2-overlay`, and a desktop entry. Start the overlay with `poe2-overlay` or from the desktop entry. Remove it with `sudo apt remove poe2-price-overlay`.
 
 `xclip` is required so the overlay can read the clipboard.
 
@@ -101,5 +90,5 @@ Responses are cached on disk for 30 minutes under `~/.poe2-overlay/cache` (`%USE
 - Unique prices are the overview estimate for that name and base. Roll-specific values are not calculated.
 - Precursor tablets are matched by Normal, Magic, or Rare when the copy includes that rarity.
 - Item text must be the English client copy that starts with `Item Class:`.
-- This overlay was built and checked on Linux. Path of Exile 2 was not run on that machine. On Windows, use `Poe2PriceOverlay.exe` or `start.bat` as described above.
+- This overlay was built and checked on Linux. Path of Exile 2 was not run on that machine. On Windows, use the setup installer as described above.
 - poe.ninja's economy API is public but unversioned. A future poe.ninja change can break lookups until this overlay is updated.

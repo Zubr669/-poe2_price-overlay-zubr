@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+APP="/usr/lib/poe2-price-overlay"
+cd "$APP"
+exec python3 "$APP/overlay.py" "$@"

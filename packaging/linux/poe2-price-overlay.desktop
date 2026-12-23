@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=PoE2 price overlay
+Comment=Show the poe.ninja price of a Path of Exile 2 item
+Exec=poe2-overlay
+Icon=poe2-price-overlay
+Terminal=false
+Categories=Game;
